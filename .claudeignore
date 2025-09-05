@@ -1,0 +1,9 @@
+# Files Claude should never touch
+config.js
+*.sql
+*.env
+.git/
+node_modules/
+*.example.*
+package.json
+package-lock.json

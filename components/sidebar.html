@@ -1,0 +1,63 @@
+<!-- sidebar.html - Sidebar Navigation Component -->
+<aside class="sidebar" x-data="navigationComponent()" :class="{ 'collapsed': isCollapsed }" @init="init()">
+  <!-- Header -->
+  <div class="sidebar-header">
+    <button class="menu-toggle" @click="toggleSidebar()" title="Toggle Menu">
+      <i class="ti ti-menu-2" style="font-size: 20px;"></i>
+    </button>
+    <div class="sidebar-brand">Service Factory</div>
+  </div>
+  
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    <template x-for="item in menuItems" :key="item.id">
+      <div class="nav-group">
+        <div class="nav-item">
+          <!-- Parent Link -->
+          <a href="#" 
+             class="nav-link"
+             :class="{ 'active': isActive(item.path) }"
+             @click.prevent="toggleMenu(item.id); navigate(item.path)"
+             :data-tooltip="item.label">
+            <span class="nav-icon">
+              <i :class="'ti ' + item.icon"></i>
+            </span>
+            <span class="nav-text" x-text="item.label"></span>
+          </a>
+          
+          <!-- Submenu -->
+          <div class="nav-submenu" 
+               :class="{ 'open': expandedMenus[item.id] }"
+               x-show="item.children && item.children.length > 0">
+            <template x-for="child in item.children" :key="child.id">
+              <a href="#" 
+                 class="nav-link"
+                 :class="{ 'active': currentPath === child.path }"
+                 @click.prevent="navigate(child.path)"
+                 x-text="child.label"></a>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+    
+    <!-- Divider before Admin -->
+    <div class="nav-divider"></div>
+  </nav>
+</aside>
+
+<!-- Main Content Wrapper -->
+<main class="main-content">
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <h1 class="page-title">Dashboard</h1>
+    <div class="top-bar-actions">
+      <!-- User menu, notifications, etc. will go here -->
+    </div>
+  </header>
+  
+  <!-- View Container -->
+  <div id="view-container" class="view-container">
+    <!-- Dynamic content loads here -->
+  </div>
+</main>

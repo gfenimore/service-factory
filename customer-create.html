@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Customer - Service Factory</title>
+    
+    <!-- Tabler CSS Framework via CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css">
+    
+    <!-- Alpine.js via CDN -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="page">
+        <!-- Navigation Header -->
+        <header class="navbar navbar-expand-md navbar-light d-print-none">
+            <div class="container-xl">
+                <h1 class="navbar-brand d-none-navbar-horizontal pe-0 pe-md-3">
+                    <a href="index.html">Service Factory</a>
+                </h1>
+                <div class="navbar-nav flex-row order-md-last">
+                    <span class="badge bg-primary">Pest Control Pro</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="page-wrapper">
+            <div class="page-header d-print-none">
+                <div class="container-xl">
+                    <div class="row g-2 align-items-center">
+                        <div class="col">
+                            <h2 class="page-title">Create Customer</h2>
+                            <div class="text-muted">PCF 6.2.2.1: Receive customer problems, requests, and inquiries</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Body -->
+            <div class="page-body">
+                <div class="container-xl">
+                    <!-- UST-3110: InputForm Pattern -->
+                    <div class="row">
+                        <div class="col-12 col-lg-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">New Customer</h3>
+                                    <div class="card-actions">
+                                        <span class="badge bg-blue">UST-1112: Organization</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="card-body" x-data="customerForm()">
+                                    <!-- Success/Error Messages -->
+                                    <div x-show="message.text" 
+                                         x-transition
+                                         :class="message.type === 'success' ? 'alert alert-success' : 'alert alert-danger'">
+                                        <span x-text="message.text"></span>
+                                    </div>
+
+                                    <form @submit.prevent="submitForm">
+                                        <!-- UST-1112: Organization Information -->
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <h4 class="mb-3">Organization Details</h4>
+                                            </div>
+                                        </div>
+
+                                        <!-- UST-1211: NameString - Organization Name -->
+                                        <div class="mb-3">
+                                            <label class="form-label required">Customer Name</label>
+                                            <input type="text" 
+                                                   class="form-control" 
+                                                   x-model="form.orgName"
+                                                   :class="errors.orgName ? 'is-invalid' : ''"
+                                                   placeholder="Enter customer organization name"
+                                                   maxlength="100">
+                                            <div x-show="errors.orgName" class="invalid-feedback" x-text="errors.orgName"></div>
+                                        </div>
+
+                                        <!-- Phone and Email -->
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label required">Phone</label>
+                                                    <input type="tel" 
+                                                           class="form-control" 
+                                                           x-model="form.phone"
+                                                           :class="errors.phone ? 'is-invalid' : ''"
+                                                           placeholder="(555) 123-4567">
+                                                    <div x-show="errors.phone" class="invalid-feedback" x-text="errors.phone"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Email</label>
+                                                    <input type="email" 
+                                                           class="form-control" 
+                                                           x-model="form.email"
+                                                           :class="errors.email ? 'is-invalid' : ''"
+                                                           placeholder="customer@example.com">
+                                                    <div x-show="errors.email" class="invalid-feedback" x-text="errors.email"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- UST-1131: Location Information -->
+                                        <div class="row mt-4">
+                                            <div class="col-12">
+                                                <h4 class="mb-3">Service Address <span class="badge bg-green">UST-1131: Location</span></h4>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label required">Street Address</label>
+                                            <input type="text" 
+                                                   class="form-control" 
+                                                   x-model="form.address"
+                                                   :class="errors.address ? 'is-invalid' : ''"
+                                                   placeholder="123 Main Street">
+                                            <div x-show="errors.address" class="invalid-feedback" x-text="errors.address"></div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label required">City</label>
+                                                    <input type="text" 
+                                                           class="form-control" 
+                                                           x-model="form.city"
+                                                           :class="errors.city ? 'is-invalid' : ''"
+                                                           placeholder="City">
+                                                    <div x-show="errors.city" class="invalid-feedback" x-text="errors.city"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="mb-3">
+                                                    <label class="form-label required">State</label>
+                                                    <select class="form-select" 
+                                                            x-model="form.state"
+                                                            :class="errors.state ? 'is-invalid' : ''">
+                                                        <option value="">Select State</option>
+                                                        <template x-for="state in config.states" :key="state.code">
+                                                            <option :value="state.code" x-text="state.name"></option>
+                                                        </template>
+                                                    </select>
+                                                    <div x-show="errors.state" class="invalid-feedback" x-text="errors.state"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="mb-3">
+                                                    <label class="form-label required">ZIP Code</label>
+                                                    <input type="text" 
+                                                           class="form-control" 
+                                                           x-model="form.zip"
+                                                           :class="errors.zip ? 'is-invalid' : ''"
+                                                           placeholder="12345"
+                                                           pattern="[0-9]{5}(-[0-9]{4})?"
+                                                           maxlength="10">
+                                                    <div x-show="errors.zip" class="invalid-feedback" x-text="errors.zip"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- UST-1111: Primary Contact Person -->
+                                        <div class="row mt-4">
+                                            <div class="col-12">
+                                                <h4 class="mb-3">Primary Contact <span class="badge bg-purple">UST-1111: Person</span></h4>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label required">First Name</label>
+                                                    <input type="text" 
+                                                           class="form-control" 
+                                                           x-model="form.firstName"
+                                                           :class="errors.firstName ? 'is-invalid' : ''"
+                                                           placeholder="John"
+                                                           maxlength="100">
+                                                    <div x-show="errors.firstName" class="invalid-feedback" x-text="errors.firstName"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label required">Last Name</label>
+                                                    <input type="text" 
+                                                           class="form-control" 
+                                                           x-model="form.lastName"
+                                                           :class="errors.lastName ? 'is-invalid' : ''"
+                                                           placeholder="Smith"
+                                                           maxlength="100">
+                                                    <div x-show="errors.lastName" class="invalid-feedback" x-text="errors.lastName"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Contact Phone</label>
+                                                    <input type="tel" 
+                                                           class="form-control" 
+                                                           x-model="form.contactPhone"
+                                                           placeholder="(555) 123-4567">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Contact Email</label>
+                                                    <input type="email" 
+                                                           class="form-control" 
+                                                           x-model="form.contactEmail"
+                                                           placeholder="john.smith@example.com">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Industry-Specific Fields (Pest Control) -->
+                                        <div class="row mt-4">
+                                            <div class="col-12">
+                                                <h4 class="mb-3">Service Information</h4>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Pest Type</label>
+                                                    <select class="form-select" x-model="form.pestType">
+                                                        <option value="">Select Pest Type</option>
+                                                        <template x-for="type in config.pestTypes" :key="type">
+                                                            <option :value="type" x-text="type"></option>
+                                                        </template>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Service Frequency</label>
+                                                    <select class="form-select" x-model="form.serviceFrequency">
+                                                        <option value="">Select Frequency</option>
+                                                        <template x-for="freq in config.serviceFrequencies" :key="freq">
+                                                            <option :value="freq" x-text="freq"></option>
+                                                        </template>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Property Type</label>
+                                                    <select class="form-select" x-model="form.propertyType">
+                                                        <option value="">Select Property Type</option>
+                                                        <template x-for="type in config.propertyTypes" :key="type">
+                                                            <option :value="type" x-text="type"></option>
+                                                        </template>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Chemical Sensitivities</label>
+                                                    <textarea class="form-control" 
+                                                              x-model="form.chemicalSensitivities"
+                                                              rows="3"
+                                                              placeholder="Describe any chemical sensitivities or allergies"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Pet Information</label>
+                                                    <textarea class="form-control" 
+                                                              x-model="form.petInfo"
+                                                              rows="3"
+                                                              placeholder="Describe pets on property"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Form Actions -->
+                                        <div class="mt-4">
+                                            <div class="row">
+                                                <div class="col">
+                                                    <button type="submit" 
+                                                            class="btn btn-primary"
+                                                            :disabled="isSubmitting">
+                                                        <span x-show="!isSubmitting">Create Customer</span>
+                                                        <span x-show="isSubmitting">
+                                                            <span class="spinner-border spinner-border-sm me-2"></span>
+                                                            Creating...
+                                                        </span>
+                                                    </button>
+                                                    <button type="button" 
+                                                            class="btn btn-outline-secondary ms-2"
+                                                            @click="resetForm"
+                                                            :disabled="isSubmitting">
+                                                        Reset
+                                                    </button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <span class="text-muted small">
+                                                        Generated from UST patterns: 
+                                                        <span class="badge badge-outline text-blue">UST-1112</span>
+                                                        <span class="badge badge-outline text-green">UST-1131</span>
+                                                        <span class="badge badge-outline text-purple">UST-1111</span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar with Pattern Information -->
+                        <div class="col-12 col-lg-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">UST Patterns Used</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="list-group list-group-flush">
+                                        <div class="list-group-item">
+                                            <div class="row align-items-center">
+                                                <div class="col-auto">
+                                                    <span class="badge bg-blue">UST-1112</span>
+                                                </div>
+                                                <div class="col text-truncate">
+                                                    <strong>Organization</strong><br>
+                                                    <small class="text-muted">Customer entity</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item">
+                                            <div class="row align-items-center">
+                                                <div class="col-auto">
+                                                    <span class="badge bg-purple">UST-1111</span>
+                                                </div>
+                                                <div class="col text-truncate">
+                                                    <strong>Person</strong><br>
+                                                    <small class="text-muted">Contact person</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item">
+                                            <div class="row align-items-center">
+                                                <div class="col-auto">
+                                                    <span class="badge bg-green">UST-1131</span>
+                                                </div>
+                                                <div class="col text-truncate">
+                                                    <strong>Location</strong><br>
+                                                    <small class="text-muted">Service address</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item">
+                                            <div class="row align-items-center">
+                                                <div class="col-auto">
+                                                    <span class="badge bg-orange">UST-2110</span>
+                                                </div>
+                                                <div class="col text-truncate">
+                                                    <strong>Create</strong><br>
+                                                    <small class="text-muted">Save operation</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card mt-3">
+                                <div class="card-header">
+                                    <h3 class="card-title">Process Context</h3>
+                                </div>
+                                <div class="card-body">
+                                    <dl class="row">
+                                        <dt class="col-4">PCF Process:</dt>
+                                        <dd class="col-8">6.2.2.1</dd>
+                                        <dt class="col-4">Industry:</dt>
+                                        <dd class="col-8">NAICS-561710</dd>
+                                        <dt class="col-4">Business:</dt>
+                                        <dd class="col-8">Pest Control</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Configuration and Business Logic -->
+    <script src="config.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>

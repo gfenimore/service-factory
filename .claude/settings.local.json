@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/C:\\Users\\GarryFenimore\\Projects\\service-factory/**)",
+      "Read(/C:\\Users\\GarryFenimore\\Projects\\service-factory\\docs/**)",
+      "Read(/C:\\Users\\GarryFenimore\\Projects\\service-factory\\js/**)",
+      "Bash(npx http-server:*)",
+      "Read(/C:\\Users\\GarryFenimore\\Projects\\service-factory\\views/**)",
+      "Read(/C:\\Users\\GarryFenimore\\Projects\\service-factory\\js/**)",
+      "Read(/C:\\Users\\GarryFenimore\\Projects\\service-factory\\js/**)",
+      "Read(/C:\\Users\\GarryFenimore\\Projects\\service-factory\\js/**)",
+      "Read(/C:\\Users\\GarryFenimore\\Projects\\service-factory\\views/**)",
+      "Bash(mkdir:*)",
+      "Bash(npx vercel:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

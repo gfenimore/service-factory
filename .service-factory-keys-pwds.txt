@@ -1,0 +1,6 @@
+Supabase PWD: wRUZaN1zWD30wzew
+
+anon public: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFsYnV3cmdpZHNvcXBneXdnanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY5MzQ1NzcsImV4cCI6MjA3MjUxMDU3N30.MtlhhQ_IFylHGiG_34SNYaPLyY5bcnimrqYkxBD9bb4
+
+secret key: sb_secret_tFBqB44GIaPvQTwPDkMtOQ_jSqgVDa0
+

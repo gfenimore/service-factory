@@ -1,0 +1,104 @@
+/**
+ * Service Factory - Custom Styles
+ * Supplement to Tabler CSS Framework
+ */
+
+/* UST Pattern Badges */
+.badge.badge-outline {
+    background-color: transparent;
+    border: 1px solid currentColor;
+}
+
+/* Form validation states */
+.form-control.is-invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+/* Loading states */
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Pattern information cards */
+.pattern-info {
+    font-size: 0.875rem;
+}
+
+.pattern-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Process context display */
+.process-context {
+    background-color: #f8f9fa;
+    border-left: 3px solid #206bc4;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Custom form sections */
+.form-section {
+    border-left: 3px solid #e9ecef;
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-section h4 {
+    color: #495057;
+    font-weight: 600;
+}
+
+/* Alert transitions */
+.alert {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .pattern-info {
+        display: none;
+    }
+    
+    .card-actions {
+        margin-top: 0.5rem;
+    }
+}
+
+/* Debug mode styles */
+.debug-enabled .ust-pattern-marker {
+    border: 1px dashed #007bff;
+    background-color: rgba(0, 123, 255, 0.05);
+    margin: 0.25rem 0;
+    padding: 0.25rem;
+}
+
+.debug-enabled .ust-pattern-marker::before {
+    content: attr(data-pattern);
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 0.125rem 0.375rem;
+    font-size: 0.65rem;
+    border-radius: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+/* Loading spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}

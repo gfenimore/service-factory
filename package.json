@@ -1,0 +1,8 @@
+{
+  "name": "service-factory",
+  "version": "1.0.0",
+  "description": "Service Management System",
+  "scripts": {
+    "dev": "npx http-server"
+  }
+}
