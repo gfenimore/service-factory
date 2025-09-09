@@ -1,0 +1,431 @@
+# SJP-3000: Application Shell Pattern
+# Creates the main HTML shell with Tabler CSS, Alpine.js, and sidebar navigation
+
+pattern_id: SJP-3000
+pattern_name: Application Shell
+pattern_type: shell
+pattern_version: 1.0.0
+created_date: "2025-09-08"
+updated_date: "2025-09-08"
+author: Service Pattern Factory
+status: active
+
+# SOPF Integration
+sopf_contexts:
+  # This pattern is required for ALL Level 3 (screen) nodes
+  - "1"      # Monitor Business (dashboard shell)
+  - "2"      # Manage Customers (all customer screens)
+  - "3"      # Deliver Service (all service screens)
+  - "4"      # Handle Finances (all financial screens)  
+  - "5"      # Administer Business (all admin screens)
+  - "*.*.*"  # Required for ALL Level 3 screens
+
+sopf_role: "foundation"
+sopf_level: "infrastructure"
+sopf_description: "Mandatory shell pattern that provides the application framework for all Level 3 SOPF nodes (screens)"
+
+# SOPF-specific behavior variants
+sopf_variants:
+  # Level 1 nodes get dashboard-style layout
+  "1":
+    layout_style: "dashboard"
+    primary_color: "#206bc4"  # Monitor blue
+    default_module: "dashboard"
+    
+  "2": 
+    layout_style: "data_management"
+    primary_color: "#28a745"  # Customer green
+    default_module: "customers"
+    
+  "3":
+    layout_style: "operations"  
+    primary_color: "#fd7e14"  # Service orange
+    default_module: "work-orders"
+    
+  "4":
+    layout_style: "financial"
+    primary_color: "#6f42c1"  # Financial purple
+    default_module: "invoices"
+    
+  "5":
+    layout_style: "administration" 
+    primary_color: "#6c757d"  # Admin gray
+    default_module: "settings"
+
+# Pattern Overview
+problem_solved: "Creates a complete application shell with responsive navigation, theming, and module loading framework"
+
+description: |
+  The Application Shell pattern generates a complete HTML application framework using:
+  - Tabler CSS framework for responsive design and components
+  - Alpine.js for lightweight reactivity and state management
+  - Dynamic sidebar navigation that loads module content
+  - Customizable theming with CSS variables
+  - Support for 5 core service business modules
+  
+  This pattern creates the foundation that all other content and modules load into,
+  providing consistent navigation, branding, and user experience.
+
+# Input Requirements
+inputs:
+  company_name:
+    type: string
+    required: true
+    description: "Company name to display in header and title"
+    validation:
+      - "minLength: 2"
+      - "maxLength: 100"
+    examples:
+      - "ABC Pest Control"
+      - "Green Valley Landscaping"
+      - "Metro HVAC Solutions"
+      
+  logo_url:
+    type: string
+    required: false
+    default: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='m2 17 10 5 10-5'/%3E%3Cpath d='m2 12 10 5 10-5'/%3E%3C/svg%3E"
+    description: "URL to company logo image or SVG data URL"
+    validation:
+      - "url_or_data_uri"
+    examples:
+      - "https://example.com/logo.png"
+      - "./assets/logo.svg"
+      
+  primary_color:
+    type: string
+    required: false
+    default: "#206bc4"
+    description: "Primary brand color (Tabler's default blue)"
+    validation:
+      - "hex_color"
+    examples:
+      - "#206bc4"  # Tabler blue
+      - "#28a745"  # Green
+      - "#dc3545"  # Red
+      
+  modules_enabled:
+    type: array
+    required: false
+    default: ["reports", "accounts", "operations", "financial", "administration"]
+    description: "List of modules to include in navigation"
+    validation:
+      - "array_of_strings"
+      - "valid_modules_only"
+    valid_modules:
+      - "reports"
+      - "accounts"
+      - "operations" 
+      - "financial"
+      - "administration"
+    examples:
+      - ["accounts", "operations", "financial"]  # Basic setup
+      - ["reports", "accounts", "operations", "financial", "administration"]  # Full setup
+
+# Module Definitions
+module_definitions:
+  reports:
+    display_name: "Reports"
+    icon: "chart-bar"
+    description: "Analytics and business reports"
+    route: "/reports"
+    
+  accounts:
+    display_name: "Accounts"
+    icon: "users"
+    description: "Customer and account management"
+    route: "/accounts"
+    
+  operations:
+    display_name: "Operations"  
+    icon: "tool"
+    description: "Service scheduling and work orders"
+    route: "/operations"
+    
+  financial:
+    display_name: "Financial"
+    icon: "credit-card"
+    description: "Invoicing, payments, and accounting"
+    route: "/financial"
+    
+  administration:
+    display_name: "Administration"
+    icon: "settings"
+    description: "System settings and user management"
+    route: "/administration"
+
+# Generated Outputs
+generates:
+  index_html:
+    type: html_file
+    description: "Main application shell with navigation and content areas"
+    file_path: "index.html"
+    includes:
+      - "Tabler CSS framework integration"
+      - "Alpine.js setup and initialization"
+      - "Responsive sidebar navigation"
+      - "Main content area for module loading"
+      - "Header with company branding"
+      - "Loading states and error handling"
+      
+  theme_css:
+    type: css_file
+    description: "Custom CSS variables for theming and overrides"
+    file_path: "css/theme.css"
+    includes:
+      - "CSS custom properties for colors"
+      - "Company branding styles"
+      - "Responsive navigation overrides"
+      - "Loading animation styles"
+      
+  navigation_js:
+    type: javascript_file
+    description: "Alpine.js navigation state management and routing"
+    file_path: "js/navigation.js"
+    includes:
+      - "Navigation state management"
+      - "Module loading functionality"
+      - "Route handling and URL updates"
+      - "Mobile navigation toggle"
+      - "Active menu item tracking"
+      
+  sidebar_html:
+    type: html_component
+    description: "Sidebar navigation component template"
+    file_path: "components/sidebar.html"
+    includes:
+      - "Dynamic menu generation"
+      - "Module-based navigation items"
+      - "User profile section"
+      - "Collapse/expand functionality"
+
+# Template Structures
+templates:
+  index_html_structure: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <title>{{company_name}} - Service Management</title>
+        <link href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/css/tabler.min.css" rel="stylesheet"/>
+        <link href="./css/theme.css" rel="stylesheet"/>
+    </head>
+    <body x-data="navigation">
+        <div class="page">
+            <!-- Sidebar -->
+            <aside class="navbar navbar-vertical navbar-expand-lg navbar-dark">
+                <div class="container-fluid">
+                    <!-- Header -->
+                    <div class="navbar-brand">
+                        <img src="{{logo_url}}" alt="{{company_name}}" class="navbar-brand-image">
+                        <span class="navbar-brand-text">{{company_name}}</span>
+                    </div>
+                    <!-- Navigation -->
+                    <div class="navbar-nav" x-html="sidebarContent"></div>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <div class="page-wrapper">
+                <div class="page-body" x-html="mainContent">
+                    <div class="container-xl">
+                        <div class="d-flex justify-content-center align-items-center" style="height: 60vh;">
+                            <div class="text-center">
+                                <h1>Welcome to {{company_name}}</h1>
+                                <p class="text-muted">Select a module from the sidebar to get started</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+        <script src="./js/navigation.js"></script>
+    </body>
+    </html>
+    
+  theme_css_structure: |
+    :root {
+        --tblr-primary: {{primary_color}};
+        --tblr-primary-rgb: {{primary_color_rgb}};
+        --company-primary: {{primary_color}};
+    }
+    
+    .navbar-brand-image {
+        height: 32px;
+        width: auto;
+        margin-right: 0.5rem;
+    }
+    
+    .navbar-brand-text {
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+    
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+    
+  navigation_js_structure: |
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('navigation', () => ({
+            currentModule: '',
+            modules: {{modules_config}},
+            sidebarContent: '',
+            mainContent: '',
+            loading: false,
+            
+            init() {
+                this.generateSidebar();
+                this.loadModule('dashboard');
+            },
+            
+            generateSidebar() {
+                const items = this.modules.map(module => `
+                    <div class="nav-item">
+                        <a class="nav-link" href="#" 
+                           @click.prevent="loadModule('${module.id}')"
+                           :class="currentModule === '${module.id}' ? 'active' : ''">
+                            <span class="nav-link-icon">
+                                <svg class="icon icon-tabler" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">${module.iconSVG}</svg>
+                            </span>
+                            <span class="nav-link-title">${module.display_name}</span>
+                        </a>
+                    </div>
+                `).join('');
+                
+                this.sidebarContent = items;
+            },
+            
+            async loadModule(moduleId) {
+                if (this.loading) return;
+                
+                this.loading = true;
+                this.currentModule = moduleId;
+                
+                try {
+                    // Update URL without page reload
+                    history.pushState({}, '', `#/${moduleId}`);
+                    
+                    // Load module content (placeholder for now)
+                    this.mainContent = `
+                        <div class="container-xl">
+                            <div class="page-header">
+                                <h1>${moduleId.charAt(0).toUpperCase() + moduleId.slice(1)} Module</h1>
+                            </div>
+                            <div class="card">
+                                <div class="card-body">
+                                    <p>This is the ${moduleId} module content area.</p>
+                                    <p>Module-specific components will load here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } catch (error) {
+                    console.error('Error loading module:', error);
+                    this.mainContent = '<div class="alert alert-danger">Error loading module</div>';
+                } finally {
+                    this.loading = false;
+                }
+            }
+        }));
+    });
+    
+  sidebar_html_structure: |
+    <template id="sidebar-template">
+        <div class="nav-item" x-show="modules.includes('{{module_id}}')">
+            <a class="nav-link" href="#" 
+               @click.prevent="loadModule('{{module_id}}')"
+               :class="currentModule === '{{module_id}}' ? 'active' : ''">
+                <span class="nav-link-icon">
+                    <svg class="icon icon-tabler icon-tabler-{{module_icon}}">
+                        <use xlink:href="#tabler-{{module_icon}}"></use>
+                    </svg>
+                </span>
+                <span class="nav-link-title">{{module_display_name}}</span>
+            </a>
+        </div>
+    </template>
+
+# Validation Rules
+validation_rules:
+  company_name_required:
+    rule: "Company name must be provided"
+    check: "company_name is not null or empty"
+    error_message: "Company name is required for branding"
+    
+  valid_modules_only:
+    rule: "Only valid module IDs can be enabled"
+    check: "all modules_enabled items exist in valid_modules list"
+    error_message: "Invalid module specified. Valid modules: accounts, operations, financial, communications, reports"
+    
+  color_format:
+    rule: "Primary color must be valid hex format"
+    check: "primary_color matches /^#[0-9A-Fa-f]{6}$/"
+    error_message: "Primary color must be valid hex format (e.g., #206bc4)"
+
+# Usage Examples
+usage_examples:
+  basic_pest_control:
+    inputs:
+      company_name: "BugBusters Pest Control"
+      primary_color: "#28a745"
+      modules_enabled: ["accounts", "operations", "financial"]
+    description: "Basic pest control setup with core modules"
+    
+  full_landscaping:
+    inputs:
+      company_name: "Green Valley Landscaping LLC"
+      logo_url: "./assets/green-valley-logo.svg"
+      primary_color: "#198754" 
+      modules_enabled: ["accounts", "operations", "financial", "communications", "reports"]
+    description: "Full-featured landscaping company with custom logo"
+    
+  hvac_minimal:
+    inputs:
+      company_name: "Metro HVAC Solutions"
+      modules_enabled: ["accounts", "operations"]
+    description: "Minimal HVAC setup with just customer and service modules"
+
+# Pattern Metadata
+tags:
+  - shell
+  - navigation
+  - tabler
+  - alpine-js
+  - responsive
+
+complexity_level: simple
+estimated_generation_time: "2-3 minutes"
+output_file_count: 4
+
+dependencies:
+  external_libraries:
+    - "Tabler CSS Framework v1.0.0-beta17"
+    - "Alpine.js v3.x"
+  
+# Testing and Quality Assurance
+test_cases:
+  valid_configurations:
+    - company_name: "Test Company"
+      modules_enabled: ["accounts"]
+    - company_name: "Another Co"
+      primary_color: "#ff5722"
+    
+  invalid_configurations:
+    - company_name: ""
+      error: "Company name required"
+    - modules_enabled: ["invalid_module"]
+      error: "Invalid module specified"
+    - primary_color: "blue"
+      error: "Must be hex format"
